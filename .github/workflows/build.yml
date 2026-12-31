@@ -112,6 +112,10 @@ jobs:
         # 允许 Go 自动下载 1.27+ 工具链以编译新版 xray-core
         grep -rl "GOTOOLCHAIN=local" friendlywrt/feeds/packages/lang/golang/ | xargs -r sed -i 's/GOTOOLCHAIN=local/GOTOOLCHAIN=auto/g'
 
+        # 移除 luci-app-ssr-plus 中不存在的 3proxy 依赖，避免 25.12 apk 打包报错
+        sed -i 's/+[^ ]*3proxy//g' friendlywrt/feeds/helloworld/luci-app-ssr-plus/Makefile
+        rm -rf friendlywrt/tmp
+
         cd friendlywrt
         make defconfig
         # === 注入结束 ===
